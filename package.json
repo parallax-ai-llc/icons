@@ -1,0 +1,73 @@
+{
+  "name": "@parallax-ai/icons",
+  "version": "0.1.0",
+  "description": "Parallax Icons: one drawing per icon on a 24px grid, cut into stroke, layer, duotone and fill styles with rounded or sharp corners and optional square or circle containers. Framework-free core, React components and plain SVG files.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parallax-ai-llc/icons.git"
+  },
+  "homepage": "https://github.com/parallax-ai-llc/icons#readme",
+  "bugs": {
+    "url": "https://github.com/parallax-ai-llc/icons/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "icon-set",
+    "parallax"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "build:dist": "node scripts/build.ts && tsc -p tsconfig.build.json && node scripts/fix-dts.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test src/core.test.ts",
+    "prepublishOnly": "pnpm run build:dist && pnpm run test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "19.2.2",
+    "react": "19.2.0",
+    "typescript": "^5.7.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./react": {
+        "types": "./dist/react.d.ts",
+        "import": "./dist/react.js"
+      },
+      "./svg/*": "./dist/svg/*",
+      "./package.json": "./package.json"
+    }
+  }
+}
