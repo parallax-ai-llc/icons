@@ -37,8 +37,7 @@
     "build:dist": "node scripts/build.ts && tsc -p tsconfig.build.json && node scripts/fix-dts.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --test src/core.test.ts",
-    "prepublishOnly": "pnpm run build:dist && pnpm run test",
-    "sync:public": "node scripts/sync-public.ts"
+    "prepublishOnly": "pnpm run build:dist && pnpm run test"
   },
   "peerDependencies": {
     "react": ">=18"
