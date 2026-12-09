@@ -161,4 +161,16 @@ export const stationery = defineIcons('stationery', {
       poly([[10, 18.5], [21.5, 18.5], [20.5, 16.75], [21.5, 15], [16.34, 15]]),
     ],
   },
+  'notebook-text': {
+    tags: ['journal', 'notes', 'lines'],
+    draw: [
+      ...body(poly([[5.5, 2.5, 2.5], [20, 2.5, 2.5], [20, 21.5, 2.5], [5.5, 21.5, 2.5]], { closed: true })),
+      line(3, 7, 8, 7),
+      line(3, 12, 8, 12),
+      line(3, 17, 8, 17),
+      line(11, 8, 16.5, 8),
+      line(11, 12, 16.5, 12),
+      line(11, 16, 14.5, 16),
+    ],
+  },
 });

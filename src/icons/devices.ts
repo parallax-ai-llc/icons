@@ -12,7 +12,6 @@ const R = (x: number, y: number, w: number, h: number, r: number): Sh => ({ k: '
 const P = (pts: Point[], closed = false, r?: number): Sh => ({ k: 'p', pts, closed, body: false, r });
 const L = (x1: number, y1: number, x2: number, y2: number): Sh => P([[x1, y1], [x2, y2]]);
 const A = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = 360): Sh => ({ k: 'a', cx, cy, rx, ry, a0, a1, body: false });
-const C = (cx: number, cy: number, r: number): Sh => A(cx, cy, r, r);
 const D = (x: number, y: number): Sh => ({ k: 'd', x, y });
 const B = (...s: Sh[]): Sh[] => s.map((v) => (v.k === 'd' ? v : { ...v, body: true }));
 
@@ -552,6 +551,34 @@ export const devices = defineIcons('devices', {
       poly([[3, 12.5], [5.6, 5.25, 1.5], [18.4, 5.25, 1.5], [21, 12.5]]),
       dot(6.5, 16.25),
       dot(9.5, 16.25),
+    ],
+  },
+  'hard-drive-download': {
+    tags: ['storage', 'save'],
+    draw: [
+      line(12, 2.5, 12, 9.5),
+      poly([[8.5, 6], [12, 9.5], [15.5, 6]]),
+      ...body(rect(2.5, 13, 19, 8.5, 2.5)),
+      dot(6.5, 17.25),
+      dot(9.5, 17.25),
+    ],
+  },
+  'hard-drive-upload': {
+    tags: ['storage', 'backup'],
+    draw: [
+      line(12, 9.5, 12, 2.5),
+      poly([[8.5, 6], [12, 2.5], [15.5, 6]]),
+      ...body(rect(2.5, 13, 19, 8.5, 2.5)),
+      dot(6.5, 17.25),
+      dot(9.5, 17.25),
+    ],
+  },
+  network: {
+    tags: ['topology', 'tree', 'lan'],
+    draw: [
+      ...body(rect(9, 2.5, 6, 6, 1.5), rect(2.5, 15.5, 6, 6, 1.5), rect(15.5, 15.5, 6, 6, 1.5)),
+      line(12, 8.5, 12, 12),
+      poly([[5.5, 15.5], [5.5, 12, 1.5], [18.5, 12, 1.5], [18.5, 15.5]]),
     ],
   },
   joystick: {

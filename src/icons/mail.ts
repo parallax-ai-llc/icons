@@ -532,4 +532,17 @@ export const mail = defineIcons('mail', {
     tags: ['voice message', 'tape'],
     draw: [...body(circle(6.5, 12, 4), circle(17.5, 12, 4)), line(6.5, 16, 17.5, 16)],
   },
+  'message-circle-question-mark': { tags: ['chat', 'help', 'faq'], draw: [...body(path('M3.5 20.5L4.75 16.4A8.5 8.5 0 1 1 7.6 19.3Z')), ...G.question] },
+  'message-square-reply': {
+    tags: ['chat', 'respond'],
+    draw: bubbleWith(SQ_BUBBLE, [poly([[10.5, 8.25], [8, 10.75], [10.5, 13.25]]), path('M8 10.75H13.5A2.5 2.5 0 0 1 16 13.25V15')]),
+  },
+  'message-square-text': {
+    tags: ['chat', 'comment', 'lines'],
+    draw: [...body(poly(SQ_BUBBLE, { closed: true })), line(7, 7.5, 17, 7.5), line(7, 10.5, 17, 10.5), line(7, 13.5, 12.5, 13.5)],
+  },
+  'message-square-warning': {
+    tags: ['chat', 'alert', 'caution'],
+    draw: [...body(poly(SQ_BUBBLE, { closed: true })), poly([[12, 6.75], [16.75, 14.5], [7.25, 14.5]], { closed: true, r: 0.75 }), dot(12, 12)],
+  },
 });

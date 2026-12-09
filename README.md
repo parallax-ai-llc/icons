@@ -2,7 +2,7 @@
 
 One drawing per icon, cut every way a product needs it.
 
-- **2,447 icons** in 42 categories on a 24×24 grid
+- **2,525 icons** in 42 categories on a 24×24 grid
 - **4 styles**: stroke, layer, duotone, fill
 - **2 corner cuts**: rounded, sharp
 - **3 containers**: none, square, circle

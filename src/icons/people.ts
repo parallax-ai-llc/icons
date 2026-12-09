@@ -129,4 +129,15 @@ export const people = defineIcons('people', {
     tags: ['human', 'figure', 'body'],
     draw: [...body(circle(12, 4.5, 2.25)), poly([[6.5, 11.5], [12, 9], [17.5, 11.5]]), line(12, 9, 12, 14.5), poly([[8.5, 21], [12, 14.5], [15.5, 21]])],
   },
+  baby: {
+    tags: ['infant', 'newborn', 'toddler'],
+    draw: [
+      ...body(poly(BIG_FACE, { closed: true })),
+      path('M3.9 11.25A1.75 1.75 0 0 0 3.9 14.75'),
+      path('M20.1 11.25A1.75 1.75 0 0 1 20.1 14.75'),
+      path('M12 5C11.25 3.5 12.25 2 14.25 2.5'),
+      ...openEyes,
+      smile,
+    ],
+  },
 });

@@ -257,4 +257,18 @@ export const time = defineIcons('time', {
       line(12, 13.5, 12, 10),
     ],
   },
+  'calendar-heart': {
+    tags: ['date', 'love', 'favorite'],
+    draw: calCut([path('M17.5 21L14.1 17.6A2.1 2.1 0 0 1 17.1 14.6L17.5 15L17.9 14.6A2.1 2.1 0 0 1 20.9 17.6Z')]),
+  },
+  'calendar-range': {
+    tags: ['dates', 'period', 'span'],
+    draw: [
+      ...body(rect(3, 4.5, 18, 16.5, 3)),
+      ...rings(),
+      line(3, 10, 21, 10),
+      dot(7.5, 14), line(11, 14, 16.5, 14),
+      line(7.5, 17.5, 13, 17.5), dot(16.5, 17.5),
+    ],
+  },
 });

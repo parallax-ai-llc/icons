@@ -211,6 +211,8 @@ const ROT_SQ = [poly([[19.5, 13], [19.5, 20, 3], [4.5, 20, 3], [4.5, 5.5, 3], [1
 const REFRESH_CW = [...arcArrow(12, 12, 8.5, 195, 330, 3.5), ...arcArrow(12, 12, 8.5, 15, 150, 3.5)];
 const ROTATE_CW = [path('M20.5 12A8.5 8.5 0 1 1 18 6L20.5 8.5'), poly([[20.5, 3.5], [20.5, 8.5], [15.5, 8.5]])];
 const ARROW_UR = [line(6.5, 17.5, 17, 7), poly([[8, 6.5], [17.5, 6.5], [17.5, 16]])];
+const FROM_LINE = [line(3.5, 4, 3.5, 20), ...arrow(7.5, 12, 20.5, 12, 6)];
+
 const SWAP = [path('M3.5 9.5A14 14 0 0 1 20.5 9.5'), hd(20.5, 9.5, 30, 4)];
 
 const dirs = <K extends string>(prefix: string, map: Record<K, M>, draw: Prim[], suffix = '', tags?: string[]) =>
@@ -397,5 +399,22 @@ export const arrows = defineIcons('arrows', {
       poly([[14.5, 3.5], [20.5, 3.5], [20.5, 9.5]]),
       line(20.5, 3.5, 11.5, 12.5),
     ],
+  },
+  'arrow-down-from-line': { tags: ['download', 'drop'], draw: T(R90, FROM_LINE) },
+  'arrow-up-from-line': { tags: ['upload', 'lift'], draw: T(R270, FROM_LINE) },
+  combine: {
+    tags: ['join', 'unite'],
+    draw: [
+      rect(2.5, 2.5, 7, 7, 1.5),
+      rect(2.5, 14.5, 7, 7, 1.5),
+      poly([[9.5, 6], [12, 6, 1.5], [12, 18, 1.5], [9.5, 18]]),
+      line(12, 12, 14.5, 12),
+      ...body(rect(14.5, 8.5, 7, 7, 1.5)),
+    ],
+  },
+  'corner-up-right': { draw: T(FY, CORNER) },
+  orbit: {
+    tags: ['planet', 'space', 'moon'],
+    draw: [...body(circle(12, 12, 4)), path('M19.935 8.954A8.5 8.5 0 1 1 15.046 4.065'), circle(18.01, 5.99, 2)],
   },
 });

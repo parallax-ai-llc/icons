@@ -70,7 +70,6 @@ const ringBadge = (cx: number, cy: number, r: number) => [
   ...edge(...ringExcept(cx, cy, r, [badgeCut(cx, cy, r)])),
 ];
 
-const SLASH = () => line(3.5, 3.5, 20.5, 20.5);
 const slashCuts = (r: number): [number, number][] => {
   const h = dasin(2.4 / r) / RAD;
   return [[45, h], [225, h]];
@@ -534,5 +533,36 @@ export const shapes = defineIcons('shapes', {
   'triangle-right-split': {
     tags: ['right angle', 'divide'],
     draw: [...body(poly([[20.5, 3.5], [20.5, 20.5], [3.5, 20.5]], { closed: true, r: 2 })), line(20.5, 20.5, 13, 13)],
+  },
+  'rectangle-ellipsis': { tags: ['input', 'field', 'password'], draw: [...body(rect(2, 6.5, 20, 11, 3)), dot(7.5, 12), dot(12, 12), dot(16.5, 12)] },
+  'rectangle-horizontal': { tags: ['landscape', 'wide'], draw: body(rect(2, 5.5, 20, 13, 3)) },
+  'rectangle-vertical': { tags: ['portrait', 'tall'], draw: body(rect(5.5, 2, 13, 20, 3)) },
+  'square-split-horizontal': {
+    tags: ['layout', 'halves'],
+    draw: [
+      ...plate(square()),
+      ...edge(poly([[8.5, 3], [3, 3, 3], [3, 21, 3], [8.5, 21]]), poly([[15.5, 3], [21, 3, 3], [21, 21, 3], [15.5, 21]])),
+      line(12, 2.5, 12, 21.5),
+    ],
+  },
+  'square-split-vertical': {
+    tags: ['layout', 'halves'],
+    draw: [
+      ...plate(square()),
+      ...edge(poly([[3, 8.5], [3, 3, 3], [21, 3, 3], [21, 8.5]]), poly([[3, 15.5], [3, 21, 3], [21, 21, 3], [21, 15.5]])),
+      line(2.5, 12, 21.5, 12),
+    ],
+  },
+  dices: {
+    tags: ['game', 'random', 'roll'],
+    draw: [
+      poly([[10, 6.75], [10, 2.5, 2.5], [21.5, 2.5, 2.5], [21.5, 14, 2.5], [17.25, 14]]),
+      dot(13.75, 5.25),
+      dot(18.75, 10.25),
+      ...body(rect(2.5, 9, 12.5, 12.5, 3)),
+      dot(5.75, 12.25),
+      dot(8.75, 15.25),
+      dot(11.75, 18.25),
+    ],
   },
 });

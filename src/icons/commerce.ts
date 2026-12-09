@@ -180,6 +180,9 @@ const cart = (): Prim[] => [
 const hexOut = radial(12, 12, [9.5], 6);
 const hexIn = radial(12, 12, [9.1], 6);
 
+const TICKET = 'M4.5 6H19.5A2 2 0 0 1 21.5 8V10A2 2 0 0 0 21.5 14V16A2 2 0 0 1 19.5 18H4.5A2 2 0 0 1 2.5 16V14A2 2 0 0 0 2.5 10V8A2 2 0 0 1 4.5 6Z';
+const TICKET_SHARP = 'M2.5 6H21.5V10A2 2 0 0 0 21.5 14V18H2.5V14A2 2 0 0 0 2.5 10Z';
+
 export const commerce = defineIcons('commerce', {
   'badge-percent': {
     tags: ['discount', 'sale'],
@@ -517,5 +520,19 @@ export const commerce = defineIcons('commerce', {
       circle(12, 5, 2.25),
       path('M8.5 15.25C9.5 13.5 10.75 13.5 12 14.75S14.5 16 15.5 14.25'),
     ],
+  },
+  boxes: {
+    tags: ['inventory', 'stock', 'warehouse'],
+    draw: [
+      ...body(poly([[2.5, 21.5, 2], [2.5, 12.5, 1.5], [6.75, 12.5], [6.75, 3.5, 1.5], [17.25, 3.5, 1.5], [17.25, 12.5], [21.5, 12.5, 1.5], [21.5, 21.5, 2]], { closed: true })),
+      line(6.75, 12.5, 17.25, 12.5),
+      line(12, 12.5, 12, 21.5),
+      line(6.75, 7.5, 17.25, 7.5),
+      line(2.5, 16.5, 21.5, 16.5),
+    ],
+  },
+  ticket: {
+    tags: ['admission', 'event', 'pass'],
+    draw: [...body(path(TICKET, { sharp: TICKET_SHARP })), dot(15, 8.75), dot(15, 12), dot(15, 15.25)],
   },
 });

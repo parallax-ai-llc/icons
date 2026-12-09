@@ -206,7 +206,6 @@ const off = (prims: Prim[]): Prim[] => [...cut(prims, [{ x: 3, y: 3, x2: 21, y2:
 // A side view has its front wheel on the slash. The -off drawings move that axle back to x = 13.75,
 // where the wheel keeps most of its ring; the overhang beyond it lies in the slash gap anyway.
 const OFF_AXLE = 13.75;
-const badge = (prims: Prim[], mark: Prim[]): Prim[] => [...cut(prims, [{ x: 18, y: 18, r: 5.75 }]), ...mark];
 
 function mapD(d: string, f: (p: Pt) => Pt, turn: number): string {
   const t = [...d.matchAll(TOKEN)].map((m): string | number => m[1] ?? Number(m[2]));

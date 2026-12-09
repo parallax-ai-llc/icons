@@ -1,4 +1,4 @@
-import { body, circle, datan2, dcos, defineIcons, detail, dhypot, dot, dsin, line, path, poly, rect, type Prim } from '../core.ts';
+import { body, circle, datan2, dcos, defineIcons, detail, dhypot, dot, dsin, line, path, poly, radial, rect, type Prim } from '../core.ts';
 
 type Pt = [number, number];
 type Seg = { k: 'L'; p: number[] } | { k: 'A'; cx: number; cy: number; r: number; a0: number; a1: number } | { k: 'C'; p: number[] };
@@ -154,6 +154,12 @@ const lens = (x1: number, y1: number, x2: number, y2: number, b = 2) => {
 const beeBody = () => body(rect(8.5, 7, 7, 14.5, 3.5));
 const pigHead = () => body(circle(12, 13, 8));
 
+const CAT = 'M5 9.5L4.5 3.5L9.5 6.25C11.1 5.75 12.9 5.75 14.5 6.25L19.5 3.5L19 9.5C20 10.75 20.5 12.4 20.5 14C20.5 18.25 16.75 21 12 21C7.25 21 3.5 18.25 3.5 14C3.5 12.4 4 10.75 5 9.5Z';
+const dogHead = () => body(circle(12, 13, 7));
+const RAT = 'M7 18C6 13.5 8.5 9.75 12.5 9.75C15.75 9.75 18.25 12.25 21.25 15.75C22 16.6 21.4 18 20.25 18Z';
+const rabbitHead = () => body(circle(12, 15.5, 5.75));
+const shell = () => body(path('M12 6.25A6 6.25 0 0 1 12 18.75A6 6.25 0 0 1 12 6.25Z'));
+
 export const animals = defineIcons('animals', {
   bee: {
     tags: ['honey', 'insect'],
@@ -200,6 +206,49 @@ export const animals = defineIcons('animals', {
     draw: [
       ...body(path('M12 17.5C12 14.5 11.5 12.75 10 11.25C8 9.25 4.5 9.25 3 5C6 5 9.5 5.75 12 8.75C14.5 5.75 18 5 21 5C19.5 9.25 16 9.25 14 11.25C12.5 12.75 12 14.5 12 17.5Z')),
       wave(20.25, 3.5),
+    ],
+  },
+  cat: {
+    tags: ['kitten', 'pet', 'animal'],
+    draw: [...body(path(CAT)), dot(9, 13.25), dot(15, 13.25), path('M9.75 16.25A2.25 2.25 0 0 0 12 16.25A2.25 2.25 0 0 0 14.25 16.25')],
+  },
+  dog: {
+    tags: ['puppy', 'pet', 'animal'],
+    draw: [
+      ...dogHead(),
+      ...behind([poly([[8.5, 6.5, 1], [4, 5, 2], [2.5, 12.5, 1.5], [5.5, 15.5, 1]], { closed: true }), poly([[15.5, 6.5, 1], [20, 5, 2], [21.5, 12.5, 1.5], [18.5, 15.5, 1]], { closed: true })], dogHead(), 1.75),
+      dot(9.5, 11.5), dot(14.5, 11.5),
+      poly([[10.5, 14.25], [13.5, 14.25], [12, 16]], { closed: true, r: 0.5 }),
+      line(12, 16, 12, 17.75),
+    ],
+  },
+  rat: {
+    tags: ['mouse', 'rodent', 'animal'],
+    draw: [
+      ...body(path(RAT)),
+      ...behind([circle(14.5, 8.75, 2.5)], body(path(RAT)), 1.75),
+      dot(17.5, 14),
+      path('M6.75 16.25C3.5 16.5 2 14 3.25 11.25'),
+      line(10.5, 18, 10.5, 20), line(16, 18, 16, 20),
+    ],
+  },
+  rabbit: {
+    tags: ['bunny', 'hare', 'animal'],
+    draw: [
+      ...rabbitHead(),
+      ...behind([lens(9.75, 11, 7.25, 2.5, 2.25), lens(14.25, 11, 16.75, 2.5, 2.25)], rabbitHead(), 1.75),
+      dot(9.75, 15), dot(14.25, 15),
+      poly([[11, 17.25], [12, 18.25], [13, 17.25]]),
+    ],
+  },
+  turtle: {
+    tags: ['tortoise', 'slow', 'animal'],
+    draw: [
+      ...shell(),
+      ...behind([circle(12, 3.75, 2)], shell(), 1.75),
+      poly(radial(12, 12.5, [3], 6), { closed: true, r: 0.5 }),
+      line(7, 8.75, 4.75, 6.5), line(17, 8.75, 19.25, 6.5), line(7, 16.25, 4.75, 18.5), line(17, 16.25, 19.25, 18.5),
+      line(12, 18.75, 12, 21),
     ],
   },
 });

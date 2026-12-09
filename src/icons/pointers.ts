@@ -64,8 +64,8 @@ function thumb(tip: XY, wall: number) {
 const onArc = (c: XY, r: number, a: number): XY => [c[0] + r * dcos(a * RAD), c[1] + r * dsin(a * RAD)];
 
 const OPEN = thumb([4.75, 12.25], 6.5);
-const openHand = () =>
-  new Pen()
+const openHand = (pen = new Pen()) =>
+  pen
     .M(OPEN.join)
     .L([6.5, 7.25]).A(1.75, [10, 7.25])
     .L([10, 11]).L([10, 5.25]).A(1.75, [13.5, 5.25])
@@ -184,6 +184,13 @@ const cursorOff = (): Prim[] => {
   ];
 };
 
+const WAVE = -12 * RAD;
+const waving: Tf = ([x, y]) => {
+  const mx = 24 - x - 12;
+  const my = y - 12.5;
+  return [12 + mx * dcos(WAVE) - my * dsin(WAVE), 12.25 + mx * dsin(WAVE) + my * dcos(WAVE)];
+};
+
 export const pointers = defineIcons('pointers', {
   cursor: { tags: ['pointer', 'select', 'arrow'], draw: cursor() },
   'mouse-pointer': {
@@ -243,4 +250,5 @@ export const pointers = defineIcons('pointers', {
   'hand-pointer-down': { tags: ['finger'], draw: body(path(pointer(turns.down))) },
   'hand-pointer-left': { tags: ['finger'], draw: body(path(pointer(turns.left, true))) },
   'hand-pointer-right': { tags: ['finger'], draw: body(path(pointer(turns.right))) },
+  hand: { tags: ['wave', 'hello', 'palm'], draw: body(path(openHand(new Pen(waving, true)))) },
 });

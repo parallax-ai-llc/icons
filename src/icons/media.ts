@@ -789,4 +789,16 @@ export const media = defineIcons('media', {
   music: {
     draw: [...body(circle(6.5, 17.5, 2.5), circle(17.5, 15.5, 2.5)), poly([[9, 17.5], [9, 5.5, 0.5], [20, 3.5, 0.5], [20, 15.5]]), line(9, 9.5, 20, 7.5)],
   },
+  album: {
+    tags: ['cover', 'record', 'collection'],
+    draw: [...body(rect(3, 3, 18, 18, 3)), poly([[11, 3], [11, 10.5], [13.5, 8.5], [16, 10.5], [16, 3]])],
+  },
+  'image-upscale': {
+    tags: ['photo', 'enlarge', 'resize'],
+    draw: [...imageOpen(), line(16.5, 7.5, 21, 3), poly([[17.25, 3], [21, 3], [21, 6.75]])],
+  },
+  'step-forward': {
+    tags: ['next', 'frame'],
+    draw: [...body(poly([[4.5, 6], [13.5, 12], [4.5, 18]], { closed: true, r: 1.5 }), rect(16.5, 6, 3, 12, 1))],
+  },
 });

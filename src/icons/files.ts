@@ -1,4 +1,4 @@
-import { body, circle, dcos, defineIcons, detail, dot, dsin, edge, inCircle, line, path, place, plate, poly, radial, rect, type Point, type Prim } from '../core.ts';
+import { body, circle, dcos, defineIcons, detail, dot, dsin, edge, inCircle, line, path, place, plate, poly, rect, type Point, type Prim } from '../core.ts';
 
 const sheet: Point[] = [[14, 2.5, 0], [19.5, 8, 0], [19.5, 21.5, 2.5], [4.5, 21.5, 2.5], [4.5, 2.5, 2.5]];
 const fold = (): Prim => poly([[14, 2.5], [14, 8, 1.5], [19.5, 8]]);
@@ -426,4 +426,135 @@ export const files = defineIcons('files', {
     ],
   },
   'file-up': { draw: [...page(), line(12, 18, 12, 11.5), poly([[9, 14.5], [12, 11.5], [15, 14.5]])] },
+  'archive-restore': {
+    tags: ['unarchive', 'recover'],
+    draw: [...body(rect(2.5, 3.5, 19, 5, 2)), ...archiveCase(), ...arrowM(12, 14.75, 'up', 3, 2.5)],
+  },
+  'book-marked': {
+    tags: ['bookmark', 'saved'],
+    draw: [...bookBody(), poly([[9.5, 2.5], [9.5, 10.5], [11.75, 8.75], [14, 10.5], [14, 2.5]])],
+  },
+  'book-open-check': {
+    tags: ['read', 'done'],
+    draw: [
+      ...body(poly(openBook, { closed: true })),
+      line(12, 7, 12, 20.5),
+      line(5.5, 10, 9, 10),
+      line(5.5, 14, 9, 14),
+      poly([[14.5, 11.75], [16, 13.25], [18.75, 10]]),
+    ],
+  },
+  'file-archive': {
+    tags: ['zip', 'compress'],
+    draw: [...page(), rect(7.5, 11, 9, 3, 1), poly([[8.5, 14], [8.5, 18.5, 1], [15.5, 18.5, 1], [15.5, 14]]), line(11, 16.25, 13, 16.25)],
+  },
+  'file-input': {
+    tags: ['import'],
+    draw: [
+      ...sheetPlate(),
+      ...edge(poly([[4.5, 11], [4.5, 2.5, 2.5], [14, 2.5], [19.5, 8], [19.5, 21.5, 2.5], [4.5, 21.5, 2.5], [4.5, 19]])),
+      fold(),
+      line(2, 15, 12, 15),
+      poly([[9, 12], [12, 15], [9, 18]]),
+    ],
+  },
+  'file-json': {
+    tags: ['code', 'data'],
+    draw: [
+      ...page(),
+      path('M10 10.5C8.75 10.5 8.75 11.25 8.75 12.25V13.5C8.75 14.25 8.25 14.5 7.5 14.5C8.25 14.5 8.75 14.75 8.75 15.5V16.75C8.75 17.75 8.75 18.5 10 18.5'),
+      path('M14 10.5C15.25 10.5 15.25 11.25 15.25 12.25V13.5C15.25 14.25 15.75 14.5 16.5 14.5C15.75 14.5 15.25 14.75 15.25 15.5V16.75C15.25 17.75 15.25 18.5 14 18.5'),
+    ],
+  },
+  'file-music': {
+    tags: ['song', 'audio'],
+    draw: [...page(), circle(8.75, 17.25, 1.5), circle(14.25, 16.25, 1.5), poly([[10.25, 17.25], [10.25, 11.75, 0.5], [15.75, 10.75, 0.5], [15.75, 16.25]])],
+  },
+  'file-output': {
+    tags: ['export'],
+    draw: [
+      ...sheetPlate(),
+      ...edge(poly([[19.5, 19], [19.5, 21.5, 2.5], [4.5, 21.5, 2.5], [4.5, 2.5, 2.5], [14, 2.5], [19.5, 8], [19.5, 11]])),
+      fold(),
+      line(11, 15, 21.5, 15),
+      poly([[18.5, 12], [21.5, 15], [18.5, 18]]),
+    ],
+  },
+  'file-pen': { tags: ['edit'], draw: [...page(), ...detail(place(pen(), 0.55, 12, 14.75))] },
+  'file-play': {
+    tags: ['video', 'media'],
+    draw: [...pageCut(), poly([[15, 13.5], [21.5, 17.5], [15, 21.5]], { closed: true, r: 1 })],
+  },
+  'file-stack': {
+    tags: ['documents', 'pile'],
+    draw: [
+      ...body(poly([[16.5, 8, 0], [20, 11.5, 0], [20, 21.5, 2], [10, 21.5, 2], [10, 8, 2]], { closed: true })),
+      poly([[16.5, 8], [16.5, 11.5, 1], [20, 11.5]]),
+      poly([[7, 18.5], [7, 5, 2], [15, 5]]),
+      poly([[4, 15.5], [4, 2, 2], [12, 2]]),
+    ],
+  },
+  'file-warning': {
+    tags: ['alert', 'caution'],
+    draw: [...page(), poly([[12, 9.5], [17.25, 19], [6.75, 19]], { closed: true, r: 1 }), line(12, 13, 12, 14.75), dot(12, 16.9)],
+  },
+  'folder-git-2': {
+    tags: ['repository', 'branch'],
+    draw: [...folderBody(), circle(9, 16, 1.5), circle(15, 11.5, 1.5), path('M9 14.5V13.5A2 2 0 0 1 11 11.5H13.5')],
+  },
+  'folder-input': {
+    tags: ['import'],
+    draw: [
+      ...plate(poly(folderShape, { closed: true })),
+      ...edge(poly([[3, 10.5], [3, 4, 2], [9.5, 4, 1], [11.5, 6.5, 1], [21, 6.5, 2.5], [21, 20, 2.5], [3, 20, 2.5], [3, 16.5]])),
+      line(2, 13.5, 12.5, 13.5),
+      poly([[9.5, 10.5], [12.5, 13.5], [9.5, 16.5]]),
+    ],
+  },
+  'folder-kanban': {
+    tags: ['board', 'project'],
+    draw: [...folderBody(), line(8, 10.5, 8, 16), line(12, 10.5, 12, 13.5), line(16, 10.5, 16, 15)],
+  },
+  'save-all': {
+    tags: ['floppy', 'disk'],
+    draw: [
+      ...place(
+        [
+          ...body(poly(saveShape, { closed: true })),
+          poly([[7.5, 21], [7.5, 14.5, 1], [16.5, 14.5, 1], [16.5, 21]]),
+          poly([[7.5, 3], [7.5, 7, 1], [13.5, 7]]),
+        ],
+        0.8,
+        13.75,
+        13.75,
+      ),
+      poly([[3, 17.5], [3, 3, 2.5], [17.5, 3]]),
+    ],
+  },
+  'scroll-text': {
+    tags: ['paper', 'document'],
+    draw: [
+      ...body(
+        path('M4.5 3.5H15.5A2 2 0 0 1 17.5 5.5V16.5H10.5V18.5A2 2 0 0 1 6.5 18.5V5.5A2 2 0 0 0 4.5 3.5Z', {
+          sharp: 'M4.5 3.5H17.5V16.5H10.5V18.5A2 2 0 0 1 6.5 18.5V5.5A2 2 0 0 0 4.5 3.5Z',
+        }),
+      ),
+      path('M8.5 20.5H19A2 2 0 0 0 21 18.5V16.5H10.5', { sharp: 'M8.5 20.5H21V16.5H10.5' }),
+      path('M4.5 3.5A2 2 0 0 0 2.5 5.5V7.5H6.5'),
+      line(9.5, 7, 14.5, 7),
+      line(9.5, 10, 14.5, 10),
+      line(9.5, 13, 12.5, 13),
+    ],
+  },
+  'pen-tool': {
+    tags: ['vector', 'bezier', 'draw'],
+    draw: [
+      ...body(
+        poly([[3.5, 3.5, 0.5], [15, 6.5, 1.5], [17.5, 12, 0.5], [12, 17.5, 0.5], [6.5, 15, 1.5]], { closed: true }),
+        poly([[17.5, 12, 0.5], [21, 15.5, 1], [15.5, 21, 1], [12, 17.5, 0.5]], { closed: true }),
+      ),
+      line(3.5, 3.5, 9.25, 9.25),
+      circle(10.75, 10.75, 1.5),
+    ],
+  },
 });

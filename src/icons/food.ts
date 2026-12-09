@@ -111,6 +111,24 @@ const wave = (x0: number, x1: number, y: number, n: number, a: number) => {
   return path(d);
 };
 
+const turned = (deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  const c = dcos(a);
+  const s = dsin(a);
+  return (x: number, y: number) => `${+(12 + x * c - y * s).toFixed(3)} ${+(12 + x * s + y * c).toFixed(3)}`;
+};
+const crossedFork = (): Prim[] => {
+  const p = turned(45);
+  return [
+    path(`M${p(-2.75, -9.5)}L${p(-2.75, -5)}A2.75 2.75 0 0 0 ${p(2.75, -5)}L${p(2.75, -9.5)}`, { sharp: `M${p(-2.75, -9.5)}L${p(-2.75, -2.25)}L${p(2.75, -2.25)}L${p(2.75, -9.5)}` }),
+    path(`M${p(0, -9.5)}L${p(0, 9.5)}`),
+  ];
+};
+const crossedKnife = (): Prim => {
+  const p = turned(-45);
+  return path(`M${p(1.25, 9.5)}L${p(1.25, -9.5)}C${p(-1.5, -8)} ${p(-2.25, -4)} ${p(-2.25, 1)}L${p(1.25, 1)}`);
+};
+
 export const food = defineIcons('food', {
   apple: {
     tags: ['fruit', 'healthy'],
@@ -541,5 +559,16 @@ export const food = defineIcons('food', {
   'wine-crack': {
     tags: ['broken glass', 'fragile'],
     draw: [...wineBowl(), poly([[11, 3], [10, 5.5], [12.75, 7.25], [11.5, 10]]), ...wineStem()],
+  },
+  bean: {
+    tags: ['coffee', 'roast', 'seed'],
+    draw: [
+      ...body(path('M6.55 4.22A6.5 9.5 -35 1 1 17.45 19.78A6.5 9.5 -35 1 1 6.55 4.22Z')),
+      path('M8.75 7.25C12.5 9.5 10 14.5 15.25 16.75'),
+    ],
+  },
+  'utensils-crossed': {
+    tags: ['fork', 'knife', 'restaurant', 'dining'],
+    draw: [...crossedFork(), crossedKnife()],
   },
 });

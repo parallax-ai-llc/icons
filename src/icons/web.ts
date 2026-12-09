@@ -260,7 +260,6 @@ const net = (top: number) => [line(12, top, 12, 17.5), circle(12, 19.5, 2), line
 
 const HOME: Point[] = [[3.5, 10, 1], [12, 3, 1], [20.5, 10, 1], [20.5, 21, 2.5], [3.5, 21, 2.5]];
 const home = () => body(poly(HOME, { closed: true }));
-const homeDoor = () => poly([[9.5, 21], [9.5, 15, 1], [14.5, 15, 1], [14.5, 21]]);
 const HX = 12, HY = 14.75;
 
 const HOUSE: Point[] = [[2.5, 11.5, 1], [12, 3.25, 1], [21.5, 11.5, 1], [19, 11.5], [19, 21, 2.5], [5, 21, 2.5], [5, 11.5]];
@@ -301,6 +300,10 @@ const COG_PTS: Point[] = [0, 1, 2, 3, 4, 5].flatMap((k) => {
 });
 const COG = () => [...body(poly(COG_PTS, { closed: true })), circle(12, 12, 3)];
 const withDot = (prims: Prim[]) => [...place(prims, 0.76, 10.5, 13.5), ...body(circle(19.25, 4.75, 2.5))];
+
+const lockBadge = () => [rect(15, 17.5, 6, 4.25, 1), path('M16.25 17.5V16.25A1.75 1.75 0 0 1 19.75 16.25V17.5')];
+const OCTOCAT =
+  'M9.5 21.5V17.75C9.5 16.75 9.8 16 10.3 15.4C6.5 15 4 12.9 4 9.4C4 8.1 4.4 7 5.1 6.1L4.9 3L8.1 4.65C10.6 3.95 13.4 3.95 15.9 4.65L19.1 3L18.9 6.1C19.6 7 20 8.1 20 9.4C20 12.9 17.5 15 13.7 15.4C14.2 16 14.5 16.75 14.5 17.75V21.5Z';
 
 export const web = defineIcons('web', {
   bookmark: { draw: body(poly([[5.5, 21], [5.5, 3, 2.5], [18.5, 3, 2.5], [18.5, 21], [12, 16.5, 0.75]], { closed: true })) },
@@ -538,4 +541,26 @@ export const web = defineIcons('web', {
   'wifi-info': { draw: wifiWith(badge.info()) },
   'wifi-plus': { tags: ['add network'], draw: wifiWith(badge.plus()) },
   'wifi-x': { tags: ['disconnected'], draw: wifiWith(badge.x()) },
+  facebook: {
+    tags: ['social', 'brand', 'logo'],
+    draw: [...body(circle(12, 12, 9.5)), path('M13 21.45V10.75A3.25 3.25 0 0 1 16.25 7.5H16.75'), line(9.5, 13, 16, 13)],
+  },
+  github: {
+    tags: ['git', 'brand', 'logo', 'code'],
+    draw: [...body(path(OCTOCAT)), path('M9.5 18.75C6.5 19.5 5.5 17 3 17')],
+  },
+  gitlab: {
+    tags: ['git', 'brand', 'logo', 'code'],
+    draw: body(poly([[12, 21, 1], [2.75, 14, 1], [5, 3.75, 0.75], [7.75, 10.5, 0.5], [16.25, 10.5, 0.5], [19, 3.75, 0.75], [21.25, 14, 1]], { closed: true })),
+  },
+  youtube: {
+    tags: ['video', 'brand', 'logo'],
+    draw: [...body(rect(2, 5, 20, 14, 4.5)), poly([[10, 9], [15, 12], [10, 15]], { closed: true, r: 1 })],
+  },
+  'globe-lock': { tags: ['secure', 'private', 'vpn'], draw: globeWith(lockBadge()) },
+  'wifi-off': { tags: ['offline', 'disconnected'], draw: [dot(12, 19.5), ...wifiArcs(3).flatMap((s) => trim(segs(s), onSlash)), slash()] },
+  'text-search': {
+    tags: ['find', 'lookup'],
+    draw: [...lens(), handle(), line(7.25, 9, 13.75, 9), line(7.25, 12.5, 11.5, 12.5)],
+  },
 });

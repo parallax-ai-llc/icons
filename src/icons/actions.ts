@@ -264,6 +264,9 @@ const gGlobe = (x: number, y: number) => [
   line(x - 5, y, x + 5, y),
 ];
 
+const keyhole = () => [circle(12, 15, 1.5), line(12, 16.5, 12, 18.5)];
+const PENCIL: Point[] = [[16, 4, 1.5], [20, 8, 1.5], [8, 20, 0.5], [3.5, 20.5, 0.5], [4, 16, 0.5]];
+
 export const actions = defineIcons('actions', {
   alert: { tags: ['warning', 'exclamation', 'attention'], draw: [line(12, 3.5, 12, 15), dot(12, 20)] },
   'alert-double': {
@@ -546,6 +549,49 @@ export const actions = defineIcons('actions', {
     draw: [
       ...body(poly([[16, 4, 1.5], [20, 8, 1.5], [8, 20, 0.5], [3.5, 20.5, 0.5], [4, 16, 0.5]], { closed: true })),
       line(13.25, 6.75, 17.25, 10.75),
+    ],
+  },
+  'check-check': {
+    tags: ['done', 'complete', 'read'],
+    draw: [poly([[5, 7], [8.5, 10.5], [18.5, 2.5]]), poly([[5, 16.5], [8.5, 20], [18.5, 12]])],
+  },
+  handshake: {
+    tags: ['deal', 'agreement', 'partnership'],
+    draw: [
+      line(2.5, 6, 2.5, 14),
+      line(21.5, 6, 21.5, 14),
+      path('M21.5 7.5H17.5L14.75 6.25C13.9 5.85 12.9 6 12.25 6.6L8.75 9.75A1.6 1.6 0 0 0 11 12L13.25 10.25C14 9.65 15.1 9.7 15.8 10.35L19.5 13.75H21.5'),
+      path('M2.5 7.5H5.5L9.25 6.5'),
+      path('M2.5 13H5L10.5 18.5C11.25 19.25 12.5 19.25 13.25 18.5L17 15.25'),
+      line(12.75, 13.25, 10, 16),
+      line(15, 14.75, 12.25, 17.5),
+    ],
+  },
+  'lock-keyhole': {
+    tags: ['secure', 'private'],
+    draw: [...body(rect(4.5, 10.5, 15, 11, 3)), path('M8 10.5V7.5A4 4 0 0 1 16 7.5V10.5'), ...keyhole()],
+  },
+  'lock-keyhole-open': {
+    tags: ['unlocked', 'unsecure'],
+    draw: [...body(rect(4.5, 10.5, 15, 11, 3)), path('M8 10.5V7.5A4 4 0 0 1 15.75 6.1'), ...keyhole()],
+  },
+  'pencil-line': {
+    tags: ['edit', 'write', 'sign'],
+    draw: [...place([...body(poly(PENCIL, { closed: true })), line(13.25, 6.75, 17.25, 10.75)], 0.82, 10.75, 10.5), line(13, 20.5, 21, 20.5)],
+  },
+  'shield-half': {
+    tags: ['security', 'partial', 'protection'],
+    draw: [
+      ...body(path('M12 2.5L4.5 5.25V11C4.5 15.75 7.5 19.5 12 21.5Z', { sharp: 'M12 2.5L4.5 5.25V11C4.5 15.75 7.5 19.5 12 21.5Z' })),
+      path('M12 2.5L19.5 5.25V11C19.5 15.75 16.5 19.5 12 21.5'),
+    ],
+  },
+  vote: {
+    tags: ['ballot', 'election', 'poll'],
+    draw: [
+      ...body(rect(3, 12.5, 18, 9, 2.5)),
+      poly([[7, 12.5], [7, 4.5, 1.5], [17, 4.5, 1.5], [17, 12.5]]),
+      poly([[9.5, 8.75], [11.25, 10.5], [14.5, 7]]),
     ],
   },
 });

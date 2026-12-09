@@ -51,6 +51,8 @@ function joinShape(d: string): Prim[] {
   return body(path(d));
 }
 
+const BROOM: Point[] = [[11.73, 8.73, 1], [15.27, 12.27, 1], [11.38, 19.7, 1], [4.3, 12.62, 1]];
+
 export const art = defineIcons('art', {
   blur: {
     tags: ['soften', 'focus'],
@@ -232,6 +234,15 @@ export const art = defineIcons('art', {
         poly([[14.543, 8.043], [15.793, 6.793], [17.207, 8.207], [15.957, 9.457]], { closed: true, r: 0.7 }),
         circle(19.1, 4.9, 1.1),
       ),
+    ],
+  },
+  'brush-cleaning': {
+    tags: ['broom', 'sweep', 'clean'],
+    draw: [
+      ...body(poly(BROOM, { closed: true })),
+      line(14.75, 9.25, 20.5, 3.5),
+      line(10.32, 12.26, 6.9, 15.1),
+      line(11.74, 13.68, 8.9, 17.1),
     ],
   },
 });

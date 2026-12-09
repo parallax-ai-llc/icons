@@ -619,6 +619,68 @@ export const layout = defineIcons('layout', {
     tags: ['hierarchy'],
     draw: [...frame(), line(3, 9, 21, 9), poly([[7, 9], [7, 17, 1.5], [10, 17]]), line(7, 13, 10, 13), line(13, 13, 17.5, 13), line(13, 17, 17.5, 17)],
   },
+
+  'align-vertical-justify-center': {
+    tags: ['flex', 'middle'],
+    draw: [line(2.5, 12, 21.5, 12), ...body(rect(5, 3, 14, 6, 1.5), rect(7, 15, 10, 6, 1.5))],
+  },
+  'bring-to-front': {
+    tags: ['arrange', 'order', 'raise'],
+    draw: [
+      poly([[11, 5.75], [11, 3, 1.5], [3, 3, 1.5], [3, 11, 1.5], [5.75, 11]]),
+      poly([[13, 18.25], [13, 21, 1.5], [21, 21, 1.5], [21, 13, 1.5], [18.25, 13]]),
+      ...body(rect(8, 8, 8, 8, 1.5)),
+    ],
+  },
+  'send-to-back': {
+    tags: ['arrange', 'order', 'lower'],
+    draw: [
+      ...body(rect(2.5, 2.5, 7, 7, 1.5), rect(14.5, 14.5, 7, 7, 1.5)),
+      poly([[14.75, 6], [18, 6, 1.5], [18, 9.25]]),
+      poly([[9.25, 18], [6, 18, 1.5], [6, 14.75]]),
+    ],
+  },
+  expand: {
+    tags: ['enlarge', 'grow'],
+    draw: [
+      ...corners((k) => [k.P([[3.5, 8], [3.5, 3.5], [8, 3.5]]), k.L(3.5, 3.5, 8.75, 8.75)]),
+      ...body(rect(10.5, 10.5, 3, 3, 0.75)),
+    ],
+  },
+  shrink: {
+    tags: ['reduce', 'collapse'],
+    draw: [
+      ...corners((k) => [k.P([[8, 4.5], [8, 8], [4.5, 8]]), k.L(8, 8, 3.5, 3.5)]),
+      ...body(rect(10.5, 10.5, 3, 3, 0.75)),
+    ],
+  },
+  'layout-list': {
+    tags: ['rows', 'items'],
+    draw: [
+      ...body(rect(3, 3, 7, 7, 1.5), rect(3, 14, 7, 7, 1.5)),
+      line(13.5, 4.5, 21, 4.5), line(13.5, 8.5, 21, 8.5),
+      line(13.5, 15.5, 21, 15.5), line(13.5, 19.5, 21, 19.5),
+    ],
+  },
+  'list-tree': {
+    tags: ['hierarchy', 'outline'],
+    draw: [
+      line(8.5, 5, 20.5, 5),
+      poly([[4, 3.5], [4, 19, 2], [9, 19]]),
+      line(4, 12, 9, 12),
+      line(12.5, 12, 20.5, 12),
+      line(12.5, 19, 20.5, 19),
+    ],
+  },
+  'rows-3': { tags: ['table'], draw: [...frame(), line(3, 9, 21, 9), line(3, 15, 21, 15)] },
+  'square-stack': {
+    tags: ['copies', 'cards'],
+    draw: [
+      poly([[5.25, 12], [3, 12, 2], [3, 3, 2], [12, 3, 2], [12, 5.25]]),
+      poly([[9.75, 16.5], [7.5, 16.5, 2], [7.5, 7.5, 2], [16.5, 7.5, 2], [16.5, 9.75]]),
+      ...body(rect(12, 12, 9, 9, 2)),
+    ],
+  },
 });
 
 function borders(on: { top?: boolean; bottom?: boolean; left?: boolean; right?: boolean; h?: boolean; v?: boolean }): Prim[] {

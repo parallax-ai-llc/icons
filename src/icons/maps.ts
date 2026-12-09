@@ -617,4 +617,13 @@ export const maps = defineIcons('maps', {
       door(10.5, 3, 17.5),
     ],
   },
+  waypoints: {
+    tags: ['path', 'stops', 'nodes'],
+    draw: stuck(
+      body(circle(12, 4.75, 2.25), circle(4.75, 12, 2.25), circle(19.25, 12, 2.25), circle(12, 19.25, 2.25)),
+      line(12, 4.75, 4.75, 12),
+      line(4.75, 12, 19.25, 12),
+      line(19.25, 12, 12, 19.25),
+    ),
+  },
 });
