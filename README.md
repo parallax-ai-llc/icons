@@ -2,7 +2,7 @@
 
 One drawing per icon, cut every way a product needs it.
 
-- **149 icons** on a 24×24 grid
+- **2,447 icons** in 42 categories on a 24×24 grid
 - **4 styles**: stroke, layer, duotone, fill
 - **2 corner cuts**: rounded, sharp
 - **3 containers**: none, square, circle
@@ -69,9 +69,13 @@ Ready-made files live in `dist/svg/<rounded|sharp>/<stroke|layer|duotone|fill>/<
 
 Each icon is a list of primitives (`rect`, `circle`, `line`, `dot`, `poly`, `path`). Primitives marked `body` are the closed main shape that carries weight in the layer, duotone and fill styles; everything else is detail. `poly` rounds each corner on the ladder and produces the sharp cut from the same points, so the two cuts never drift.
 
+When an outline is cut open, around a badge or an `-off` slash, the cut pieces are `edge` lines and the uncut shape is given as a `plate`: the plate carries the weight in layer, duotone and fill and is never stroked, so a badged icon has the same weight as its plain sibling. `place`, `shift`, `inCircle` and `inSquare` compose glyphs from smaller ones without changing the stroke width.
+
+Drawing code uses `dsin`, `dcos`, `dtan`, `datan2`, `dacos`, `dasin` and `dhypot` from the core instead of the `Math` versions. The built-in functions differ in the last bit between JavaScript engines, which is enough to move a cut, so a page rendered on the server would not match the browser. The core versions use only arithmetic and `Math.sqrt`, so every engine draws the same path. A test fails if `Math.sin` and the like come back.
+
 ## Adding an icon
 
-1. Draw it in `src/icons/<category>.ts` with the primitives above.
+1. Draw it in the file of its category in `src/icons/` with the primitives above, and add a new file to `src/icons/index.ts`.
 2. `pnpm build` regenerates the React components, SVG files and `preview/index.html`.
 3. Open the preview and check it at 16, 20 and 24px in all four styles.
 4. `pnpm test`.

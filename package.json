@@ -1,6 +1,6 @@
 {
   "name": "@parallax-ai/icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Parallax Icons: one drawing per icon on a 24px grid, cut into stroke, layer, duotone and fill styles with rounded or sharp corners and optional square or circle containers. Framework-free core, React components and plain SVG files.",
   "license": "MIT",
   "repository": {
